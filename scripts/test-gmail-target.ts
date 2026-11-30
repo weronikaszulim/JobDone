@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {validateTestTarget} from './gmail-test-config.ts';
+const config={GMAIL_TEST_URL:'https://testproject.supabase.co',GMAIL_TEST_EXPECTED_PROJECT_REF:'testproject',GMAIL_TEST_PUBLISHABLE_KEY:'sb_publishable_fixture',GMAIL_TEST_SECRET_KEY:'sb_secret_fixture',GMAIL_TEST_USER_A_EMAIL:'a@example.invalid',GMAIL_TEST_USER_A_PASSWORD:'fixture-a',GMAIL_TEST_USER_B_EMAIL:'b@example.invalid',GMAIL_TEST_USER_B_PASSWORD:'fixture-b'};
+assert.equal(validateTestTarget(config,'https://original.supabase.co'),'https://testproject.supabase.co');
+for(const patch of [{GMAIL_TEST_URL:'https://original.supabase.co',GMAIL_TEST_EXPECTED_PROJECT_REF:'original'},{GMAIL_TEST_EXPECTED_PROJECT_REF:'wrong'},{GMAIL_TEST_URL:'http://testproject.supabase.co'},{GMAIL_TEST_URL:'https://testproject.supabase.co.evil.invalid'},{GMAIL_TEST_USER_B_EMAIL:'a@example.invalid'},{GMAIL_TEST_SECRET_KEY:'sb_publishable_fixture'},{GMAIL_TEST_SECRET_KEY:'REPLACE'}])assert.throws(()=>validateTestTarget({...config,...patch},'https://original.supabase.co'));
+console.log('PASS: original-project exclusion, explicit project identity, HTTPS/host validation, distinct accounts and key-type guards. No network requests.');

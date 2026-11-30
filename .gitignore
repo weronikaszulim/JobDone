@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Private operational records (preserved locally)
+supabase/ORGANIZER_PRODUCTION_ROLLOUT.md
+supabase/ORGANIZER_TEST_RESULTS.md
+# Local backups, browser profiles and diagnostic logs
+backups/
+.kanban-qa-*/
+*.log
+
+# Internal publication preparation
+/PUBLICATION_REVIEW.md
+/PUBLICATION_FILES.txt

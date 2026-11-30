@@ -1,0 +1,39 @@
+{
+  "name": "jobdone",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:supabase": "node --experimental-strip-types scripts/test-supabase-local.ts",
+    "test:supabase:live": "node --env-file=.env.local --env-file=.env.test.local --experimental-strip-types scripts/test-supabase-live.ts",
+    "test:dashboard": "node --experimental-strip-types scripts/test-cloud-dashboard.ts",
+    "test:gmail": "node --experimental-strip-types scripts/test-gmail.ts",
+    "test:gmail:handlers": "node --experimental-strip-types scripts/test-gmail-handlers.ts",
+    "test:gmail:target": "node --experimental-strip-types scripts/test-gmail-target.ts",
+    "test:gmail:database": "node --experimental-strip-types scripts/test-gmail-database.ts",
+    "test:gmail:lifecycle": "node --experimental-strip-types scripts/test-gmail-lifecycle.ts",
+    "test:companies": "node --experimental-strip-types scripts/test-companies.ts",
+    "dev:crm:test": "node scripts/serve-crm-test.mjs",
+    "test:pipeline": "node --experimental-strip-types scripts/test-pipeline.ts",
+    "test:kanban:browser": "node scripts/test-kanban-browser.mjs",
+    "test:organizer": "node --experimental-strip-types scripts/test-organizer.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0"
+  }
+}

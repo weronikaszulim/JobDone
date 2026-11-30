@@ -1,0 +1,5 @@
+# The callback uses a single-use state. All other Gmail actions validate a Supabase user JWT.
+[functions.gmail]
+verify_jwt = true
+[functions.gmail-callback]
+verify_jwt = false

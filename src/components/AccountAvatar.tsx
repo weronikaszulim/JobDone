@@ -1,0 +1,19 @@
+import { useEffect, useId, useRef, useState } from 'react';
+type Avatar = 'Woman' | 'Man' | 'Bear';
+const choices: Avatar[] = ['Woman','Man','Bear'];
+// Original inline vector portraits: no image service, downloads or personal data.
+function Portrait({kind}:{kind:Avatar}) {
+  return <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="32" fill={kind==='Bear'?'#F7DF98':'#A8C8DC'}/>{kind==='Bear'?<><circle cx="17" cy="19" r="9" fill="#95664c"/><circle cx="47" cy="19" r="9" fill="#95664c"/><circle cx="17" cy="19" r="5" fill="#d9aa83"/><circle cx="47" cy="19" r="5" fill="#d9aa83"/><path d="M12 37c0-26 40-26 40 0v8c-4 19-36 19-40 0z" fill="#ad7956"/><ellipse cx="32" cy="42" rx="13" ry="11" fill="#ead0aa"/><ellipse cx="32" cy="38" rx="5" ry="3.5" fill="#332b30"/><path d="M32 41v4m-6 0q6 6 12 0" fill="none" stroke="#332b30" strokeWidth="2" strokeLinecap="round"/></>:<>{kind==='Woman'?<path d="M13 49V27c0-27 38-27 38 0v22z" fill="#543338"/>:<path d="M16 29V20C16 4 46 4 48 21v12z" fill="#543338"/>}<path d="M8 64c1-23 47-23 48 0" fill={kind==='Woman'?'#762D43':'#536f79'}/><path d="M26 40h12v12q-6 8-12 0z" fill="#d79977"/><ellipse cx="32" cy="29" rx="15" ry="19" fill="#edb894"/>{kind==='Woman'?<path d="M16 28Q13 5 32 8q19-1 17 22-8-5-13-16-6 12-20 14" fill="#543338"/>:<path d="M17 22Q13 5 32 7q20 0 16 19l-7-12q-12 9-24 8" fill="#543338"/>}<path d="M27 39q5 4 10 0" fill="none" stroke="#884b48" strokeWidth="2" strokeLinecap="round"/></>}<circle cx="25" cy={kind==='Bear'?32:30} r="1.8" fill="#332b30"/><circle cx="39" cy={kind==='Bear'?32:30} r="1.8" fill="#332b30"/></svg>;
+}
+export function AccountAvatar({userId,busy,signingOut,onSignOut}:{userId:string;busy:boolean;signingOut:boolean;onSignOut:()=>void}) {
+  const key=`jobdone.avatar.v1.${userId}`;
+  const [avatar,setAvatar]=useState<Avatar>(()=>{try{const saved=localStorage.getItem(key);return choices.includes(saved as Avatar)?saved as Avatar:'Bear';}catch{return 'Bear';}});
+  const [open,setOpen]=useState(false),[changing,setChanging]=useState(false),[warning,setWarning]=useState('');
+  const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),first=useRef<HTMLButtonElement>(null);const id=useId();
+  useEffect(()=>{if(open)first.current?.focus();},[open]);
+  useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node)){setOpen(false);setChanging(false);}};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[open]);
+  return <div ref={root} className="sidebar-bottom account-controls avatar-account" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node)){setOpen(false);setChanging(false);}}} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);setChanging(false);trigger.current?.focus();}}}>
+    <button ref={trigger} className="account-avatar" aria-label={`Account options, ${avatar} avatar`} aria-expanded={open} aria-controls={id} onClick={()=>{setOpen(!open);setChanging(false);}}><Portrait kind={avatar}/></button>
+    {open&&<div id={id} className="account-popover" aria-label="Account options"><button ref={first} className="account-option" aria-expanded={changing} onClick={()=>setChanging(!changing)}>Change avatar</button>{changing&&<div className="avatar-choices" role="group" aria-label="Choose your avatar">{choices.map(choice=><button key={choice} className="avatar-choice" aria-label={choice} aria-pressed={avatar===choice} onClick={()=>{setAvatar(choice);try{localStorage.setItem(key,choice);setWarning('');}catch{setWarning('Browser storage is unavailable. This choice lasts only for this session.');}}}><Portrait kind={choice}/><span>{choice}</span></button>)}</div>}{warning&&<p role="status">{warning}</p>}<button className="account-option" disabled={busy} onClick={onSignOut}>{signingOut?'Signing out…':'Sign out'}</button></div>}
+  </div>;
+}
