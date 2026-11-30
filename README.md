@@ -19,6 +19,6 @@ I designed the product, defined how it should work and tested it as I went. I bu
 
 ## Status
 
-A portfolio project I'm still developing. Core features work; the Gmail integration still needs full testing. Setup instructions are in [docs/SETUP.md](docs/SETUP.md).
+A portfolio project I'm still developing. Core features work; the Gmail integration still needs full testing.
 
 Demo and other projects: [my portfolio](https://v-wero-v8q42.lovable.app/)
