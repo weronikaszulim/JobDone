@@ -4,6 +4,8 @@ I built JobDone because job hunting felt chaotic. I was tracking dozens of compa
 
 So I treated it like a sales pipeline: every company is a lead, every application moves through stages and nothing goes unnoticed.
 
+<img width="1440" height="696" alt="image" src="https://github.com/user-attachments/assets/21329450-2880-410e-ac1d-51398e59d2f8" />
+
 ## What it does
 
 - **Research companies** and keep notes on each one
